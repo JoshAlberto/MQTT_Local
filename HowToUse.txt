@@ -1,0 +1,25 @@
+Pasos para hacer que el MQTT bróker funcione:
+
+1) Arrancar el Docker del scritorio (en un server habría que hacer que arranque automaticamnete, normal en Linux)
+
+2) Después, para arrancar el mosquitto y ejecuta el seed: docker compose up -d
+
+3) comprobar que todo esta bien: docker ps -a
+	Esperado: 
+	mosquitto → Up
+	mosquitto-seed → Exited (0)
+
+4) Ver logs:
+	docker logs mosquitto
+	docker logs mosquitto-seed
+   
+    Deberías ver:
+	Publishing retained seed data...
+	Seed done.
+
+5) Para verificar que retained hay:
+
+	docker exec -it mosquitto mosquitto_sub -t "parking/p1/spots/+/state" -v
+
+
+ 
